@@ -1,0 +1,131 @@
+1. Why does the TF-IDF approach generally result in better accuracy than Bag-of-Words (BoW)?
+
+Bag-of-Words (BoW) and TF-IDF are two popular techniques used in Natural Language Processing (NLP) to convert text data into numerical form so that machine learning models can process it.
+
+Bag-of-Words (BoW)
+
+The Bag-of-Words approach simply counts how many times each word appears in a document. It creates a vocabulary of all words and represents each document using word frequencies.
+
+BoW focuses only on the frequency of words and does not consider whether a word is important or common across documents.
+
+Limitations of BoW
+
+The main drawback of BoW is that common words such as:
+
+the
+is
+are
+and
+
+may get high importance because they appear frequently in many documents. However, these words usually do not carry significant meaning.
+
+As a result, the machine learning model may focus on less meaningful words, which can reduce accuracy.
+
+TF-IDF (Term Frequency – Inverse Document Frequency)
+
+TF-IDF improves upon BoW by assigning weights to words based on their importance.
+
+It consists of two parts:
+
+1. Term Frequency (TF)
+
+Measures how frequently a word appears in a document.
+
+2. Inverse Document Frequency (IDF)
+
+Measures how rare or unique a word is across all documents.
+
+The TF-IDF formula is:
+
+TF-IDF(t,d)=TF(t,d)×log(
+DF(t)
+N
+	​
+
+)
+
+Where:
+
+TF(t,d) = frequency of term t in document d
+N = total number of documents
+DF(t) = number of documents containing the term
+Why TF-IDF gives better accuracy
+
+TF-IDF usually provides better accuracy because:
+
+It reduces the importance of very common words.
+It gives higher importance to meaningful and unique words.
+It represents documents more effectively.
+It helps machine learning models focus on informative features.
+
+Therefore, TF-IDF often produces better classification and prediction accuracy than BoW.
+
+2. Techniques better than both BoW and TF-IDF
+
+Although TF-IDF performs better than BoW, modern NLP techniques provide even better results.
+
+ Word Embeddings
+
+Word embedding techniques convert words into vectors while preserving semantic meaning.
+
+Popular word embedding models include:
+
+Word2Vec
+GloVe
+FastText
+
+These models can understand relationships between words.
+
+For example:
+
+King - Man + Woman ≈ Queen
+
+Unlike BoW and TF-IDF, embeddings capture semantic similarity between words.
+
+3. Stemming and Lemmatization
+
+Both stemming and lemmatization are text preprocessing techniques used to reduce words to their root form.
+
+Stemming
+
+Stemming removes prefixes or suffixes from words using simple rules.
+
+Examples
+Original Word	Stemmed Word
+running	run
+studies	studi
+caring	care
+Advantages of Stemming
+Faster processing
+Simple implementation
+Useful for large datasets
+Reduces dimensionality of text data
+Disadvantages of Stemming
+May produce invalid words
+Less accurate
+Does not consider grammar or context
+
+For example:
+
+studies → studi
+
+The output “studi” is not a proper English word.
+
+Lemmatization
+
+Lemmatization converts words into their meaningful dictionary form using vocabulary and grammar rules.
+
+Examples
+Original Word	Lemmatized Word
+running	run
+studies	study
+better	good
+Advantages of Lemmatization
+Produces meaningful words
+More accurate than stemming
+Considers grammar and context
+Improves NLP performance
+Disadvantages of Lemmatization
+Slower than stemming
+Requires more computational resources
+More complex to implement
